@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GST News Collector</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="app-container">
+      <header class="app-header">
+        <h1>GST News Collector</h1>
+        <p class="subtitle">Scraper & Dispatcher</p>
+      </header>
+
+      <section class="card status-card">
+        <div class="status-details">
+          <div class="status-row">
+            <span class="label">Status</span>
+            <span id="status-badge" class="badge badge-idle">Idle</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Last Checked</span>
+            <span id="last-run-date">Never</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card config-card">
+        <div class="config-options">
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">Email Notifications</span>
+            </div>
+            <input type="checkbox" id="email-enabled-checkbox" checked />
+            <span class="slider"></span>
+          </label>
+
+          <label class="switch-container">
+            <div class="switch-info">
+              <span class="switch-title">Windows Startup</span>
+            </div>
+            <input type="checkbox" id="autostart-checkbox" />
+            <span class="slider"></span>
+          </label>
+
+          <div class="input-field-container">
+            <label for="recipient-email-input" class="input-label">Receiver Email</label>
+            <input type="email" id="recipient-email-input" class="text-input" placeholder="Enter receiver email" />
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="run-btn" class="btn btn-primary">
+          <span id="btn-text">Run Scraping Now</span>
+          <div id="btn-spinner" class="spinner hidden"></div>
+        </button>
+      </section>
+
+      <details class="prompt-details">
+        <summary>Edit Gemini Prompt Template</summary>
+        <div class="prompt-editor-container">
+          <textarea id="prompt-template-input" rows="8" placeholder="Enter prompt template here..."></textarea>
+          <div class="prompt-variables">
+            <strong>Parameters:</strong> <code>{template}</code>, <code>{title}</code>, <code>{date}</code>, <code>{category}</code>, <code>{html_content}</code>, <code>{pdf_text}</code>
+          </div>
+          <button id="save-prompt-btn" class="btn btn-secondary">Save Template</button>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>
